@@ -1,0 +1,376 @@
+{
+  "skills": {
+    "agency-agents": {
+      "commit": "996ec1b9c07ceda7393cfcfb4646530f6b150540",
+      "computedHash": "f40276162bc073e92dc82b10af8f71e2c6e1c782681f13a67186b2278dacc2ef",
+      "skillPath": "claude/SKILL.md",
+      "source": "letswritetw/agency-agents-skill",
+      "sourceType": "github"
+    },
+    "agents-orchestrator": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "f4212b1e51f79734c05465df81d70abbdf6aac053bb001d16a08a8ac0815eb9b",
+      "skillPath": "skills/agents-orchestrator/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "brainstorm-experiments-new": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "6d22d391378499abfd77f038e4b3340ad4d81ea9c9dfafb960939b3c8c35a841",
+      "skillPath": "pm-product-discovery/skills/brainstorm-experiments-new/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
+    "cac-modeler": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "f274b5987d4c5223fc0e9e76c57362e2862f5bbc6995fa7dcbd073c3312970dd",
+      "skillPath": "skills/cac-modeler/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "competitive-battlecard": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "b700b926c1bf9035a2a77eed63c8a72e70c1e31f3e2ca93c6d5ae5ee99e8f786",
+      "skillPath": "pm-go-to-market/skills/competitive-battlecard/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
+    "competitive-strategy": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "ff281051cd10a27609c72aeac26d705946f56005b89e456296125ca9d1655205",
+      "skillPath": "skills/competitive-strategy/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "competitor-analysis": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "5479829fa6c96b856f309af5fa3a1f389aedc4374555277f14187ff184d07723",
+      "skillPath": "pm-market-research/skills/competitor-analysis/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
+    "competitor-mapper": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "03ca9bae8d1014207bc6951cbb4f37f9a9c3877c43afcefa35054853852dd519",
+      "skillPath": "skills/competitor-mapper/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "competitor-profiling": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "76efcbc21f1aedb9003897638bba2adf265c05415e57444078c57a7a1021f3c2",
+      "skillPath": "skills/competitor-profiling/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "decision-memo": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "c96a9279669521e57ad7dcf4dee7328157d108fd6947c1682c883bc18795764c",
+      "skillPath": "skills/decision-memo/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "defining-icp": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "bb4892bc2a33236c31233628e6517d2fc044df1809682ce3c85efaa9ed58388d",
+      "skillPath": "skills/defining-icp/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "design-ux-researcher": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "c562c62d5847a66e9fe4347ed2c1663cfafd78e524940fbf4210006c7d5b4d85",
+      "skillPath": "skills/design-ux-researcher/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "desire-evaluator": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "140279a84ba7a4cb3e115f84e237adec132ef0aac46bbfa66cc35847ff189c7a",
+      "skillPath": "skills/desire-evaluator/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "distribution-analysis": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "ccb51fb2f8db972c02e67b2f08583211f567b1f9103f25fc254589a08190b291",
+      "skillPath": "skills/distribution-analysis/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "evaluating-startup-ideas": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "feb5f2b108e42b5a8beb7e9e837eabe318b06dcc0d366485a8071f21ff24d915",
+      "skillPath": "skills/evaluating-startup-ideas/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "idea-scoring": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "0b2d0ae520fce7ead55edbc811e796013a4f57b5a6f260a1e988f97d5f75889d",
+      "skillPath": "skills/idea-scoring/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "idea-validation": {
+      "commit": "13598cc54e09399bc1bc1398b0fca284110efb2f",
+      "computedHash": "ddbb1c1a331b3f829d0ac950748beef11cfeaf0e4d54e9592aa681ab16432971",
+      "skillPath": "skills/idea-validation/SKILL.md",
+      "source": "refoundai/lenny-skills",
+      "sourceType": "github"
+    },
+    "identify-assumptions-new": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "ac1d36b9e672b10f82df63c05f5eb030fb672d559e1286b80d24ad5e4d141083",
+      "skillPath": "pm-product-discovery/skills/identify-assumptions-new/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
+    "marketing-growth-hacker": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "355db61e47945be4d3fef347ba70e78c94fb5b930858ff05af0708ac3c33f283",
+      "skillPath": "skills/marketing-growth-hacker/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "mirofish-guide": {
+      "commit": "420bd020c73436b6ca84e1de55f16226e8e38352",
+      "computedHash": "3f73ee4a62974228bf1c94db034bc3431c6e734deb16426e88710f522e07ffa6",
+      "skillPath": "SKILL.md",
+      "source": "mozartinos/mirofish-guide",
+      "sourceType": "github"
+    },
+    "mirofish-scenario-builder": {
+      "commit": "33be25added5530fa576c7cf06b3db3d20a0947e",
+      "computedHash": "02c142e9f1f0ecc02d7ea25e693291f1c6e7deb6598d491732eec02e7988c9c2",
+      "skillPath": "skills/mirofish-scenario-builder/SKILL.md",
+      "source": "superoo7/mirofish-scenario-builder",
+      "sourceType": "github"
+    },
+    "persona-simulation-builder": {
+      "commit": "98f65c1232f101562cb378dbf5e7b0a7f22bbf22",
+      "computedHash": "6685b3d156baa887dea34f5ba4a19930f62566f09ca355017d4b25d30c487a99",
+      "skillPath": "skills/persona-simulation-builder/SKILL.md",
+      "source": "johnnnmai/100x-product-manager",
+      "sourceType": "github"
+    },
+    "pivot-engine": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "2bbbcb0bc5697f7070949083b5061d703a84ed8e72efc64af5dffd588a12217b",
+      "skillPath": "skills/pivot-engine/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "pricing-and-wtp": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "45f7c9bc4991a99b7207258d40b1a8166fdc76ac4ef5c1f0c5db4921ead8355f",
+      "skillPath": "skills/pricing-and-wtp/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "product-feedback-synthesizer": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "bbc899411f09ba6343472dc7a5a532fddec3ef905a6fd53154019b1ebca8c02d",
+      "skillPath": "skills/product-feedback-synthesizer/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "product-trend-researcher": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "52592406b77d5d68f1a44f17b51e4896f22f61bc1598d7a532b66e2ca0ab362e",
+      "skillPath": "skills/product-trend-researcher/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "retention-predictor": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "b55da3becb681d7e94e3f5c3da14616c823de43f051374af82586a970ec3cbe9",
+      "skillPath": "skills/retention-predictor/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "reverse-engineer-marketing": {
+      "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+      "computedHash": "1437cbb1f1563a0a81fb2495d093b9a631d3409c18efd961d61debc366a3ef41",
+      "skillPath": "skills/reverse-engineer-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "sales-deal-strategist": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "de524fe04cd22131e445370bfb9348abd00e82090873b37b460a5cbf4c5f34a4",
+      "skillPath": "skills/sales-deal-strategist/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "specialized-agent-evaluator": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "efa1bfee3a6bc44b1392da928c27db2d943dca9c7b0c31bac46933a6aa94de9c",
+      "skillPath": "skills/specialized-agent-evaluator/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "specialized-ai-tools-reverse-engineer": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "3e1b6c9d944a8e61b47e32c8147725e9ecf974170a7f72de87ed612f5f359d62",
+      "skillPath": "skills/specialized-ai-tools-reverse-engineer/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "specialized-perfect-agent-orchestrator": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "92f3bcaaf707fed19ca8770a9487a593ad02416fa5d2cfb519c9b918cdfed5b3",
+      "skillPath": "skills/specialized-perfect-agent-orchestrator/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "startup-canvas": {
+      "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "computedHash": "b5dc318787ebfcdb761a4b0b3050ec3de64dff449c727fb92ef49ba2b18347c4",
+      "skillPath": "pm-product-strategy/skills/startup-canvas/SKILL.md",
+      "source": "phuryn/pm-skills",
+      "sourceType": "github"
+    },
+    "startup-competitors": {
+      "commit": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "computedHash": "9b35810a61caa503d2ed1c081b332345190ff3050493b436791f112fa047d105",
+      "skillPath": "startup-competitors/SKILL.md",
+      "source": "ferdinandobons/startup-skill",
+      "sourceType": "github"
+    },
+    "startup-design": {
+      "commit": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "computedHash": "203ea8c92dc443e65f50d5a5d99f3faab8cb9d62788615f907d716ce2f77c58a",
+      "skillPath": "startup-design/SKILL.md",
+      "source": "ferdinandobons/startup-skill",
+      "sourceType": "github"
+    },
+    "startup-financial-modeling": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "83f2ce67d578afe504753dc8216c8d4c657c21c1667ff1cbe1be17dabf0f70b3",
+      "skillPath": "plugins/startup-business-analyst/skills/startup-financial-modeling/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "startup-metrics-framework": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "b74682aea8ee2f5818694766dd124418b7c9739e8dc6a48f64a74a510c6b9ae9",
+      "skillPath": "plugins/startup-business-analyst/skills/startup-metrics-framework/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "startup-pitch": {
+      "commit": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "computedHash": "2dfb904de8e7b87c8036583a622fe7ef156eae33a0bdc9c6b73999f4bb978d52",
+      "skillPath": "startup-pitch/SKILL.md",
+      "source": "ferdinandobons/startup-skill",
+      "sourceType": "github"
+    },
+    "startup-positioning": {
+      "commit": "a5f97c317b93caedbb49d28f20e9ec283b2ec087",
+      "computedHash": "437d134173e2d33693a2b946558ba70a62c337e74fa15140c9324cb58446a44f",
+      "skillPath": "startup-positioning/SKILL.md",
+      "source": "ferdinandobons/startup-skill",
+      "sourceType": "github"
+    },
+    "startup-validator": {
+      "commit": "1a12bc7aadcc7b211f77a7455db454b77a71f827",
+      "computedHash": "2e284a33f306c3f12c8262294f07fa8fa7181625919c72d671125c26df799535",
+      "skillPath": "packages/skills/startup-validator/SKILL.md",
+      "source": "ailabs-393/ai-labs-claude-skills",
+      "sourceType": "github"
+    },
+    "support-analytics-reporter": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "32bd94b85d2d1d4ead7e0d94f97b22e96787dd2e0e275479e9abc843130b4731",
+      "skillPath": "skills/support-analytics-reporter/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "support-executive-summary-generator": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "51b4553ebc88c7cf4f7b04d62f5474fed5a78ef4d011b016be54cc28209d05b6",
+      "skillPath": "skills/support-executive-summary-generator/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "support-finance-tracker": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "bc04548261fc502b55ab5476e88c57e75791f3e1c61df97621f11c7352fc82a0",
+      "skillPath": "skills/support-finance-tracker/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "support-legal-compliance-checker": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "f861ff5d730060f982d56919a89a66e8f0ff8efb68e6c5b81dac93c82e75e463",
+      "skillPath": "skills/support-legal-compliance-checker/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "tam-sam-som-builder": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "2a08574c1798034e4b565ddd17ab142a7d6a7df2a279bbed3b327f746f3f82c7",
+      "skillPath": "skills/tam-sam-som-builder/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "testing-reality-checker": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "59258ee2b8181ea8ff74d2d133a267b770b85648dd0f29abe025e82844b97294",
+      "skillPath": "skills/testing-reality-checker/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "testing-tool-evaluator": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "ec418750cdfa338f57335c45447b64445e3cd9cedea389da23f2780b707c9ac7",
+      "skillPath": "skills/testing-tool-evaluator/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "testing-workflow-optimizer": {
+      "commit": "6c5afaaa6f9bf38b4666b53ddfde6d1efcd91498",
+      "computedHash": "cb95ac42b377343debb4eea37e4fef61a6ef4d046c4ceaea2eea2c4f92f7c107",
+      "skillPath": "skills/testing-workflow-optimizer/SKILL.md",
+      "source": "sahiixx/agency-agents",
+      "sourceType": "github"
+    },
+    "trend-analysis": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "dd50fe92c46643d3506b1f08bebdaa2c27098ebf7b95efcd5c05bebb62daafe4",
+      "skillPath": "skills/trend-analysis/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "trend-to-product-mapper": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "d4f570e19bb0bb466fc3cac536a6ac82b677320b83f837cff068dbf06ea68ef9",
+      "skillPath": "skills/trend-to-product-mapper/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "user-background-interviewer": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "adc059fd1172319215b9c61e5d1340106e7401ba12a82699794d4a506e006851",
+      "skillPath": "skills/user-background-interviewer/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "user-segmentation-profiler": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "a6d8b62c217337df75d1daf2433fc81a5001bb6e443d133133a14dec26c1b017",
+      "skillPath": "skills/user-segmentation-profiler/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    },
+    "weakness-detection": {
+      "commit": "3a4c800a3022e73e9997533b603c79b60ee7597a",
+      "computedHash": "5b571176797182bd12575250eab3cc495135aa17d159619b37b7a66fca73fdc8",
+      "skillPath": "skills/weakness-detection/SKILL.md",
+      "source": "MaxKmet/idea-validation-agents",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
