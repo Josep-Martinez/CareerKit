@@ -87,7 +87,7 @@ export function IdeasPage({ value, ideaId, state, warning, savedAt, onReload, on
   const selected = items.find((item) => item.id === ideaId)
   const listAction = selected
     ? <button className="button secondary" onClick={() => onNavigate('ideas')}>← Todas las ideas</button>
-    : <button className="button primary" onClick={onAnalyze}>Analizar una idea</button>
+    : <button className="button primary" onClick={onAnalyze}>Analizar idea/s</button>
 
   return (
     <div className="ideas-page">
