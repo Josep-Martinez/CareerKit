@@ -10,6 +10,7 @@ export function localDataPlugin() {
     'vacancies.json',
     'priorities.json',
     'linkedin-content.json',
+    'ideas.json',
   ])
   let root
   let queue = Promise.resolve()

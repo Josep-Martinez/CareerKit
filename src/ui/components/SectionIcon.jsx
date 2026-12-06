@@ -63,6 +63,14 @@ export function SectionIcon({ name }) {
         <path d="M4 13h4l1.5 2h5L16 13h4M8 4.5h8" />
       </svg>
     )
+  if (name === 'ideas')
+    return (
+      <svg {...common}>
+        <path d="M9 18h6M10 21h4" />
+        <path d="M8 14.5a6.5 6.5 0 1 1 8 0c-.9.7-1.4 1.4-1.6 2.5H9.6c-.2-1.1-.7-1.8-1.6-2.5Z" />
+        <path d="M12 2v2M4.9 4.9l1.4 1.4M2 12h2M20 12h2M17.7 6.3l1.4-1.4" />
+      </svg>
+    )
   return (
     <svg {...common}>
       <rect x="3.5" y="7.5" width="17" height="12.5" rx="2" />

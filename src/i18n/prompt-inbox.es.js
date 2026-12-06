@@ -79,6 +79,7 @@ export const PROMPT_INBOX_ES = {
     { id: 'setup', title: 'Preparación, Perfil y LinkedIn' },
     { id: 'career', title: 'CV, vacantes y candidaturas' },
     { id: 'interviews', title: 'Entrevistas y evidencias' },
+    { id: 'ideas', title: 'Ideas y validación de producto' },
     { id: 'linkedin', title: 'Contenido y actividad en LinkedIn' },
   ],
   prompts: [
@@ -90,7 +91,7 @@ export const PROMPT_INBOX_ES = {
       skillPaths: ['AGENTS.md', '.agents/skills/careerkit-data-entry/SKILL.md'],
       text: [
         'Prepara el proyecto para abrirlo en el navegador web habitual del ordenador, fuera del asistente. Sigue la comprobación del entorno indicada arriba y abre http://127.0.0.1:5173/ con el navegador predeterminado del sistema (usa open en macOS, start en Windows o xdg-open en Linux). No uses una vista previa, panel ni navegador integrado del asistente. Deja la terminal abierta mientras se use la web.',
-        'En la raíz local de este proyecto, crea private-data/ solo si falta. Copia desde templates/ únicamente los JSON que no existan: profile.json, linkedin.json, cv.json, vacancies.json, priorities.json y linkedin-content.json.',
+        'En la raíz local de este proyecto, crea private-data/ solo si falta. Copia desde templates/ únicamente los JSON que no existan: profile.json, linkedin.json, cv.json, vacancies.json, priorities.json, linkedin-content.json e ideas.json.',
         'No sobrescribas archivos existentes. Si uno está vacío, mal formado o no coincide con su esquema, conserva el original, indica el nombre exacto y compara su estructura con schemas/ y templates/. Propón una reparación que mantenga datos y campos desconocidos, y espera mi confirmación antes de modificar ese archivo.',
         'No busques datos en otros proyectos ni rellenes información personal por tu cuenta. Deja toda la información personal en private-data/. Valida cada módulo por separado y dime qué preparaste y qué requiere mi atención. Si no tienes acceso local, dilo y no afirmes que guardaste cambios.',
       ].join('\n\n'),
@@ -106,7 +107,7 @@ export const PROMPT_INBOX_ES = {
         '.agents/skills/careerkit-data-entry/SKILL.md',
       ],
       text: [
-        'Trabaja solo en los JSON existentes de private-data/: profile.json, linkedin.json, cv.json, vacancies.json, priorities.json y linkedin-content.json. No crees archivos que falten; para eso usa el prompt «Preparar o revisar los archivos de datos». No edites templates/ ni otros archivos.',
+        'Trabaja solo en los JSON existentes de private-data/: profile.json, linkedin.json, cv.json, vacancies.json, priorities.json, linkedin-content.json e ideas.json. No crees archivos que falten; para eso usa el prompt «Preparar o revisar los archivos de datos». No edites templates/ ni otros archivos.',
         'Esta solicitud autoriza a comparar cada JSON con su plantilla correspondiente en templates/ y su esquema en schemas/, y a añadir automáticamente solo las propiedades definidas en la plantilla que falten en el JSON. Detecta también propiedades ausentes dentro de objetos anidados. Por ejemplo, si templates/linkedin-content.json contiene network: [] y private-data/linkedin-content.json no tiene network, añade network: [].',
         'Antes de cambiar un módulo, valida el JSON local actual con su esquema. Si es válido, añade las propiedades ausentes usando los valores iniciales de la plantilla. Si una propiedad ausente es un objeto, incorpora solo sus claves; si es un array vacío, añade ese array vacío. No reemplaces valores que ya existan, no mezcles ni sustituyas elementos de arrays y no copies elementos de ejemplo de la plantilla. Conserva IDs, datos, orden, propiedades desconocidas y cualquier contenido privado.',
         'Si un archivo está mal formado, no pasa su esquema actual o necesita cambiar schemaVersion, déjalo intacto y explica qué impide la actualización; no hagas migraciones por inferencia. Puedes continuar con los otros módulos válidos. No guardes un módulo si el resultado no pasa su esquema.',
@@ -406,6 +407,40 @@ export const PROMPT_INBOX_ES = {
         'A partir de la revisión que te he pedido, identifica acciones concretas y verificables. Usa solo hechos confirmados de private-data/profile.json y, si corresponde, la auditoría de private-data/linkedin.json o la vacante de private-data/vacancies.json.',
         'Esta petición autoriza añadir las prioridades resultantes de la revisión a private-data/priorities.json. Incluye ID estable, título, nivel alta/media/baja, motivo, fecha solo si es conocida, sección relacionada y orden. No generes recomendaciones fuera de esta revisión. Evita duplicados; actualiza o conserva IDs existentes según corresponda.',
         'Valida priorities.json con schemas/priorities.schema.json antes de guardar y vuelve a leerlo después. Resume las prioridades añadidas o ya existentes para que pueda comprobarlas en Inicio. Conserva propiedades desconocidas. No cambies otros módulos. Si no tienes acceso local o el archivo no es válido, dímelo y no afirmes que guardaste cambios.',
+      ].join('\n\n'),
+    },
+    {
+      id: 'analyze-idea',
+      category: 'ideas',
+      title: 'Analizar una idea a fondo',
+      use: 'Úsalo después de compartir una idea de producto, negocio o servicio. Prepara un análisis amplio y guarda el informe en Ideas.',
+      skillPaths: [
+        'AGENTS.md',
+        'schemas/agent-format.md',
+        'schemas/ideas.schema.json',
+        '.agents/skills/idea-validation/SKILL.md',
+        '.agents/skills/evaluating-startup-ideas/SKILL.md',
+        '.agents/skills/idea-scoring/SKILL.md',
+        '.agents/skills/identify-assumptions-new/SKILL.md',
+        '.agents/skills/startup-canvas/SKILL.md',
+        '.agents/skills/startup-competitors/SKILL.md',
+        '.agents/skills/startup-financial-modeling/SKILL.md',
+        '.agents/skills/startup-metrics-framework/SKILL.md',
+        '.agents/skills/tam-sam-som-builder/SKILL.md',
+        '.agents/skills/pricing-and-wtp/SKILL.md',
+        '.agents/skills/defining-icp/SKILL.md',
+        '.agents/skills/distribution-analysis/SKILL.md',
+        '.agents/skills/cac-modeler/SKILL.md',
+        '.agents/skills/retention-predictor/SKILL.md',
+        '.agents/skills/brainstorm-experiments-new/SKILL.md',
+      ],
+      text: [
+        'Analiza a fondo la idea de producto, servicio o negocio que he compartido en esta conversación. Lee primero AGENTS.md, schemas/agent-format.md, schemas/ideas.schema.json y las skills enumeradas. Usa idea-validation como guía de validación y selecciona de las demás solo las que encajen con esta idea; si una skill no es pertinente, no fuerces su marco ni su puntuación. Si no puedes abrir una ruta, dilo y continúa con las disponibles.',
+        'Haz un análisis amplio que distinga hechos verificados, hipótesis, inferencias y datos desconocidos. Aclara problema, usuario/cliente, urgencia y frecuencia; alternativa actual y propuesta de valor; segmentos/ICP; tamaño y alcance del mercado cuando pueda estimarse; momento de mercado; competidores y sustitutos; diferenciación; disposición a pagar, modelo de ingresos y economía unitaria; adquisición y distribución; retención/recurrencia; complejidad operativa y técnica; riesgos, barreras y dependencias; y señales que confirmarían o debilitarían la oportunidad. Adapta el análisis al tipo de idea: no supongas que debe ser venture-scale ni que aplica un modelo SaaS. Si hacen falta datos actuales, busca fuentes públicas fiables, fecha la consulta y enlaza las fuentes; no inventes cifras. Explica las hipótesis y rangos de cualquier cálculo.',
+        'Abre el informe con un veredicto inequívoco y visible: «Tiene futuro: sí», «Tiene futuro: no» o «Tiene futuro: solo si…». Añade una decisión práctica explícita: seguir, validar antes de invertir, pivotar o parar. No escondas la conclusión tras una lista de pros y contras ni uses un «depende» sin explicar exactamente de qué depende. Sé directo sobre la probabilidad de que la idea funcione con la información disponible, separando el potencial teórico de la demanda ya demostrada. Después justifica el veredicto con los principales argumentos a favor y en contra, la incertidumbre/confianza, la hipótesis más arriesgada y un plan de validación priorizado con experimentos concretos, coste/esfuerzo aproximado, señal a medir y criterio para seguir, cambiar o parar. Sugiere un MVP o prueba manual solo si ayuda a responder una incertidumbre real. No presentes interés verbal como demanda validada. No pauses todo el análisis por preguntas pendientes: señala qué datos faltan, cómo afectan a la conclusión y formula al final solo las preguntas que cambiarían materialmente la decisión.',
+        'No asignes una puntuación global por intuición. Si la idea encaja como startup y quieres aplicar idea-scoring, respeta su umbral: al menos 3 de sus 7 dimensiones con fuentes y datos, incluyendo obligatoriamente demanda y distribución. Si no se alcanza, explica por qué no se puntúa y deja las dimensiones sin evidencia como pendientes; no sustituyas datos ausentes por valores neutros salvo que la skill lo establezca expresamente.',
+        'Guarda el informe completo en private-data/ideas.json para que aparezca en CareerKit → Ideas. En verdict escribe el veredicto breve y directo («Tiene futuro: sí/no/solo si…»); en recommendation indica la decisión práctica y la acción inmediata. Valida el archivo actual antes de editarlo; si falta, inicialízalo desde templates/ideas.json; si está mal formado o no cumple schemas/ideas.schema.json, no lo sobrescribas y entrega el análisis en el chat indicando el problema. Conserva todas las demás ideas, IDs y propiedades desconocidas. Añade o actualiza solo la ficha de esta idea, con un ID estable, fecha conocida, estado, resumen, veredicto y siguiente decisión. Organiza el detalle en bloques adecuados a este análisis: texto, listas, métricas, gráficos de barras y/o tablas. Usa únicamente visualizaciones que aclaren datos reales o rangos explicados. Añade skillRefs y fuentes con URL y fecha de consulta cuando corresponda. No rellenes secciones irrelevantes ni incluyas datos personales de otros archivos del proyecto sin mi autorización expresa.',
+        'Valida el JSON con schemas/ideas.schema.json antes y después de guardar y vuelve a leerlo. Al terminar, resume la conclusión y confirma si el informe quedó guardado para verlo en Ideas; si CareerKit avisa de un cambio externo, indícame que recargue ideas.json. No afirmes que se guardó si no pudiste escribir el archivo.',
       ].join('\n\n'),
     },
     {
@@ -857,6 +892,16 @@ export const PROMPT_REQUIREMENTS = {
       'private-data/priorities.json',
     ],
     access: 'Acceso local para revisar el contexto y guardar prioridades.',
+  },
+  'analyze-idea': {
+    files: [
+      'idea compartida en esta conversación',
+      'skills pertinentes de .agents/skills/',
+      'schemas/ideas.schema.json',
+      'private-data/ideas.json',
+    ],
+    access:
+      'Lectura de las skills y esquemas; búsqueda web pública actual si hacen falta datos de mercado; acceso local para guardar el análisis. Sin acceso local, entrega el informe en el chat y explica que no aparece guardado en Ideas.',
   },
   'cover-letter': {
     files: [

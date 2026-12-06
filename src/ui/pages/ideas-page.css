@@ -1,0 +1,48 @@
+.ideas-page { display: grid; gap: 18px; }
+.idea-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.idea-card { display: block; width: 100%; text-align: left; color: inherit; cursor: pointer; transition: transform .18s ease, border-color .18s ease; }
+.idea-card:hover { transform: translateY(-2px); border-color: var(--accent, #8b83f6); }
+.idea-card h2, .idea-report-block h2, .idea-sources h2 { margin: 12px 0 8px; font-size: 1.1rem; }
+.idea-card p { color: var(--muted, #777); line-height: 1.55; }
+.idea-card-footer, .idea-overview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted, #777); font-size: .85rem; }
+.idea-card-footer { margin-top: 20px; }
+.idea-card-footer b { color: var(--text, #222); }
+.idea-status { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; background: #f0efff; color: #5146aa; font-size: .76rem; font-weight: 650; }
+.idea-status-building { background: #e7f5eb; color: #23643a; }
+.idea-status-paused, .idea-status-exploring { background: #f3f1e9; color: #74602a; }
+.idea-status-rejected { background: #f9eaea; color: #963e3e; }
+.idea-overview { display: grid; gap: 16px; }
+.idea-overview-top time { color: var(--muted, #777); font-size: .85rem; }
+.idea-original { margin: 0; color: var(--muted, #777); line-height: 1.6; white-space: pre-wrap; }
+.idea-summary { margin: 0; font-size: 1.03rem; line-height: 1.65; }
+.idea-verdict-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.idea-verdict-row > div { display: grid; gap: 4px; min-width: 130px; padding: 12px 14px; border-radius: 12px; background: var(--surface-subtle, #f7f7fa); }
+.idea-verdict-row span, .idea-recommendation > span, .idea-metric > span { color: var(--muted, #777); font-size: .78rem; }
+.idea-verdict-row strong { font-size: 1.05rem; }
+.idea-verdict-row small { color: var(--muted, #777); font-size: .75rem; font-weight: 500; }
+.idea-recommendation { padding: 15px 16px; border-left: 3px solid var(--accent, #7569e8); background: var(--surface-subtle, #f7f7fa); border-radius: 0 10px 10px 0; }
+.idea-recommendation p { margin: 6px 0 0; line-height: 1.55; }
+.idea-report-block { min-width: 0; }
+.idea-block-body { white-space: pre-wrap; line-height: 1.65; }
+.idea-report-list { padding-left: 21px; line-height: 1.7; }
+.idea-report-list li + li { margin-top: 6px; }
+.idea-metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.idea-metric { display: grid; gap: 8px; padding: 13px; border-radius: 12px; background: var(--surface-subtle, #f7f7fa); }
+.idea-metric strong { font-size: 1.35rem; }
+.idea-metric small, .idea-chart small, .idea-sources small { color: var(--muted, #777); line-height: 1.45; }
+.idea-score-track, .idea-chart-track { height: 7px; overflow: hidden; border-radius: 99px; background: #e9e8ef; }
+.idea-score-track i, .idea-chart-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent, #7569e8); }
+.idea-chart { display: grid; gap: 15px; max-width: 760px; }
+.idea-chart-row { display: grid; gap: 6px; }
+.idea-chart-label { display: flex; justify-content: space-between; gap: 16px; font-size: .9rem; }
+.idea-table-wrap { max-width: 100%; overflow-x: auto; }
+.idea-table { width: 100%; border-collapse: collapse; text-align: left; }
+.idea-table th, .idea-table td { min-width: 120px; padding: 11px 12px; border-bottom: 1px solid var(--border, #e9e8ef); vertical-align: top; line-height: 1.5; }
+.idea-table th { color: var(--muted, #777); font-size: .78rem; font-weight: 650; }
+.idea-sources ul { display: grid; gap: 13px; padding-left: 18px; }
+.idea-sources li { padding-left: 3px; }
+.idea-sources a { color: var(--accent-strong, #5146aa); }
+.idea-sources small { display: block; margin-top: 4px; }
+.idea-sources p { margin: 5px 0 0; color: var(--muted, #777); }
+.idea-skill-note { color: var(--muted, #777); font-size: .8rem; }
+@media (max-width: 600px) { .idea-card-footer { align-items: flex-start; flex-direction: column; gap: 6px; } .idea-verdict-row > div { flex: 1; } }

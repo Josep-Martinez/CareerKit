@@ -16,7 +16,7 @@ import { isKnownEmpty, isKnownPopulated } from './utils.js'
 import { checkEvidenceRemoval } from './profile-evidence-guard.js'
 import { copyTextToClipboard } from './clipboard.js'
 import {
-  shouldAutoReloadExternalContent,
+  shouldAutoReloadExternalData,
   shouldShowExternalContentReloadTask,
 } from './external-change.js'
 import { BrandIcon } from './components/BrandIcon.jsx'
@@ -36,12 +36,14 @@ import { VacanciesPage } from './pages/VacanciesPage.jsx'
 import { PromptInboxPage } from './pages/PromptInboxPage.jsx'
 import { LinkedInContentPage } from './pages/LinkedInContentPage.jsx'
 import { LinkedInPublicationsPage } from './pages/LinkedInPublicationsPage.jsx'
+import { IdeasPage } from './pages/IdeasPage.jsx'
 
 function readRoute() {
   const [section, detail] = window.location.hash.slice(1).split('/')
   const page = NAV.some(([key]) => key === section) ? section : 'home'
   let vacancyId = null
   let articleId = null
+  let ideaId = null
   if (page === 'vacancies' && detail) {
     try {
       vacancyId = decodeURIComponent(detail)
@@ -56,10 +58,17 @@ function readRoute() {
       // A malformed link opens the publication archive.
     }
   }
-  return { page, vacancyId, articleId }
+  if (page === 'ideas' && detail) {
+    try {
+      ideaId = decodeURIComponent(detail)
+    } catch {
+      // A malformed link opens the idea list.
+    }
+  }
+  return { page, vacancyId, articleId, ideaId }
 }
 
-function routeHash(page, vacancyId, articleId) {
+function routeHash(page, vacancyId, articleId, ideaId) {
   return (
     '#' +
     page +
@@ -67,14 +76,16 @@ function routeHash(page, vacancyId, articleId) {
       ? '/' + encodeURIComponent(vacancyId)
       : page === 'linkedin-publications' && articleId
         ? '/' + encodeURIComponent(articleId)
-        : '')
+        : page === 'ideas' && ideaId
+          ? '/' + encodeURIComponent(ideaId)
+          : '')
   )
 }
 
 export default function App() {
   const store = useStorageState()
   const [route, setRoute] = useState(readRoute)
-  const { page, vacancyId, articleId } = route
+  const { page, vacancyId, articleId, ideaId } = route
   const pageContent = useRef(null)
   const [notice, setNotice] = useState('')
   const [focusedPromptId, setFocusedPromptId] = useState(null)
@@ -168,28 +179,35 @@ export default function App() {
 
   function navigateTo(
     nextPage,
-    { vacancyId: nextVacancyId = null, articleId: nextArticleId = null } = {},
+    {
+      vacancyId: nextVacancyId = null,
+      articleId: nextArticleId = null,
+      ideaId: nextIdeaId = null,
+    } = {},
   ) {
     const changing =
       nextPage !== page ||
       nextVacancyId !== vacancyId ||
-      nextArticleId !== articleId
+      nextArticleId !== articleId ||
+      nextIdeaId !== ideaId
     if (changing && (pendingSave.current || !confirmDiscard())) return false
     if (changing) setHasUnsavedChanges(false)
     if (
       nextPage !== page ||
       nextVacancyId !== vacancyId ||
-      nextArticleId !== articleId
+      nextArticleId !== articleId ||
+      nextIdeaId !== ideaId
     ) {
       window.history.pushState(
         null,
         '',
-        routeHash(nextPage, nextVacancyId, nextArticleId),
+        routeHash(nextPage, nextVacancyId, nextArticleId, nextIdeaId),
       )
       setRoute({
         page: nextPage,
         vacancyId: nextVacancyId,
         articleId: nextArticleId,
+        ideaId: nextIdeaId,
       })
     }
     setMobileNavOpen(false)
@@ -204,14 +222,15 @@ export default function App() {
       if (
         next.page === page &&
         next.vacancyId === vacancyId &&
-        next.articleId === articleId
+        next.articleId === articleId &&
+        next.ideaId === ideaId
       )
         return
       if (pendingSave.current || !confirmDiscard()) {
         window.history.pushState(
           null,
           '',
-          routeHash(page, vacancyId, articleId),
+          routeHash(page, vacancyId, articleId, ideaId),
         )
         return
       }
@@ -221,13 +240,13 @@ export default function App() {
     }
     window.addEventListener('popstate', restoreRoute)
     return () => window.removeEventListener('popstate', restoreRoute)
-  }, [page, vacancyId, articleId, hasUnsavedChanges])
+  }, [page, vacancyId, articleId, ideaId, hasUnsavedChanges])
 
   useEffect(() => {
     if (!pageContent.current) return
     pageContent.current.focus({ preventScroll: true })
     window.scrollTo(0, 0)
-  }, [page, vacancyId, articleId])
+  }, [page, vacancyId, articleId, ideaId])
 
   function openProfileEvidence(evidenceId) {
     if (!navigateTo('profile')) return
@@ -373,7 +392,7 @@ export default function App() {
             store.revision[key] !== undefined
           ) {
             if (
-              shouldAutoReloadExternalContent({
+              shouldAutoReloadExternalData({
                 module: key,
                 hasUnsavedChanges,
                 isSaving: Boolean(pendingSave.current || savingModule),
@@ -607,6 +626,7 @@ export default function App() {
           'cv.json',
           'vacancies.json',
           'priorities.json',
+          'ideas.json',
         ].includes(file.name.toLowerCase()),
       )
     ) {
@@ -746,6 +766,12 @@ export default function App() {
 
   function openCvPrompt() {
     if (!navigateTo('prompts')) return
+    showNotice('')
+  }
+
+  function openIdeaPrompt() {
+    if (!navigateTo('prompts')) return
+    setFocusedPromptId('analyze-idea')
     showNotice('')
   }
 
@@ -1150,6 +1176,18 @@ export default function App() {
               onSave={(v) => save('vacancies', v)}
               onReload={() => reloadWithUnsavedGuard('vacancies')}
               initialVacancyId={vacancyId}
+            />
+          )}
+          {page === 'ideas' && (
+            <IdeasPage
+              value={store.data.ideas}
+              ideaId={ideaId}
+              state={store.states.ideas}
+              warning={store.warnings.ideas}
+              savedAt={savedAt.ideas}
+              onReload={() => reload('ideas')}
+              onNavigate={navigateTo}
+              onAnalyze={openIdeaPrompt}
             />
           )}
           {page === 'prompts' && (
