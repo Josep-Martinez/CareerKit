@@ -1456,14 +1456,32 @@ function findUnknown(name, data) {
     cv: { version: ['masterText', 'lastUpdated', 'lastReviewed'] },
     ideas: {
       item: [
-        'id', 'title', 'idea', 'createdAt', 'updatedAt', 'status', 'verdict',
-        'overallScore', 'summary', 'recommendation', 'confidence', 'skillRefs',
-        'sources', 'blocks',
+        'id',
+        'title',
+        'idea',
+        'createdAt',
+        'updatedAt',
+        'status',
+        'verdict',
+        'overallScore',
+        'summary',
+        'recommendation',
+        'confidence',
+        'skillRefs',
+        'sources',
+        'blocks',
       ],
       source: ['label', 'url', 'checkedAt', 'notes'],
       block: [
-        'id', 'type', 'title', 'body', 'items', 'metrics', 'chartItems',
-        'columns', 'rows',
+        'id',
+        'type',
+        'title',
+        'body',
+        'items',
+        'metrics',
+        'chartItems',
+        'columns',
+        'rows',
       ],
       metric: ['label', 'value', 'unit', 'detail', 'score'],
       chartItem: ['label', 'value', 'detail'],
@@ -1566,7 +1584,11 @@ function findUnknown(name, data) {
     (data.items || []).forEach((item, index) => {
       inspect(item, rules.item, `items[${index}]`)
       ;(item.sources || []).forEach((source, sourceIndex) =>
-        inspect(source, rules.source, `items[${index}].sources[${sourceIndex}]`),
+        inspect(
+          source,
+          rules.source,
+          `items[${index}].sources[${sourceIndex}]`,
+        ),
       )
       ;(item.blocks || []).forEach((block, blockIndex) => {
         inspect(block, rules.block, `items[${index}].blocks[${blockIndex}]`)
