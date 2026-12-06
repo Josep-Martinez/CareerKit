@@ -206,6 +206,85 @@ const validCvAdvice = (value) =>
   typeof value.assessedAt === 'string' &&
   isStringList(value.spanishAdjustments) &&
   isStringList(value.englishAdjustments)
+const validIdeaItem = (item) =>
+  isRecord(item) &&
+  typeof item.id === 'string' &&
+  item.id.length > 0 &&
+  typeof item.title === 'string' &&
+  item.title.trim().length > 0 &&
+  typeof item.idea === 'string' &&
+  ['exploring', 'validating', 'building', 'paused', 'rejected'].includes(
+    item.status,
+  ) &&
+  optionalStrings(item, [
+    'createdAt',
+    'updatedAt',
+    'verdict',
+    'summary',
+    'recommendation',
+  ]) &&
+  (item.overallScore === undefined ||
+    (typeof item.overallScore === 'number' &&
+      item.overallScore >= 0 &&
+      item.overallScore <= 100)) &&
+  (item.confidence === undefined ||
+    (typeof item.confidence === 'number' &&
+      item.confidence >= 0 &&
+      item.confidence <= 100)) &&
+  (item.skillRefs === undefined || isStringList(item.skillRefs)) &&
+  (item.sources === undefined ||
+    (Array.isArray(item.sources) &&
+      item.sources.every(
+        (source) =>
+          isRecord(source) &&
+          optionalStrings(source, ['label', 'url', 'checkedAt', 'notes']),
+      ))) &&
+  Array.isArray(item.blocks) &&
+  item.blocks.every((block) => {
+    if (
+      !isRecord(block) ||
+      typeof block.id !== 'string' ||
+      !block.id.length ||
+      typeof block.title !== 'string' ||
+      !['text', 'list', 'metrics', 'bar-chart', 'table'].includes(block.type)
+    )
+      return false
+    if (block.body !== undefined && typeof block.body !== 'string') return false
+    if (block.items !== undefined && !isStringList(block.items)) return false
+    if (
+      block.metrics !== undefined &&
+      (!Array.isArray(block.metrics) ||
+        !block.metrics.every(
+          (metric) =>
+            isRecord(metric) &&
+            typeof metric.label === 'string' &&
+            ['string', 'number'].includes(typeof metric.value) &&
+            optionalStrings(metric, ['unit', 'detail']) &&
+            (metric.score === undefined ||
+              (typeof metric.score === 'number' &&
+                metric.score >= 0 &&
+                metric.score <= 100)),
+        ))
+    )
+      return false
+    if (
+      block.chartItems !== undefined &&
+      (!Array.isArray(block.chartItems) ||
+        !block.chartItems.every(
+          (chartItem) =>
+            isRecord(chartItem) &&
+            typeof chartItem.label === 'string' &&
+            typeof chartItem.value === 'number' &&
+            optionalStrings(chartItem, ['detail']),
+        ))
+    )
+      return false
+    return (
+      (block.columns === undefined || isStringList(block.columns)) &&
+      (block.rows === undefined ||
+        (Array.isArray(block.rows) && block.rows.every(isStringList)))
+    )
+  })
 const validProfileEntry = (item) =>
   isRecord(item) &&
   typeof item.id === 'string' &&
@@ -398,6 +477,7 @@ const validators = {
         (item.order === undefined || Number.isInteger(item.order)),
     ),
   'linkedin-content': validLinkedInContentData,
+  ideas: (d) => Array.isArray(d.items) && d.items.every(validIdeaItem),
 }
 export const validateModule = (name, value) => {
   try {
@@ -512,6 +592,7 @@ export function hasModuleContent(name, value) {
       ['title', 'reason', 'date'].some((key) => hasMeaningfulValue(item[key])),
     )
   else if (name === 'linkedin-content') hasContent = hasLinkedInContent(value)
+  else if (name === 'ideas') hasContent = value.items.length > 0
   return Boolean(hasContent || findUnknown(name, value).length)
 }
 
@@ -1205,6 +1286,7 @@ function findUnknown(name, data) {
       'network',
       'excludedArticleUrls',
     ],
+    ideas: ['schemaVersion', 'items'],
   }[name]
   const unknown = Object.keys(data).filter((key) => !known.includes(key))
   const rules = {
@@ -1372,6 +1454,38 @@ function findUnknown(name, data) {
       ],
     },
     cv: { version: ['masterText', 'lastUpdated', 'lastReviewed'] },
+    ideas: {
+      item: [
+        'id',
+        'title',
+        'idea',
+        'createdAt',
+        'updatedAt',
+        'status',
+        'verdict',
+        'overallScore',
+        'summary',
+        'recommendation',
+        'confidence',
+        'skillRefs',
+        'sources',
+        'blocks',
+      ],
+      source: ['label', 'url', 'checkedAt', 'notes'],
+      block: [
+        'id',
+        'type',
+        'title',
+        'body',
+        'items',
+        'metrics',
+        'chartItems',
+        'columns',
+        'rows',
+      ],
+      metric: ['label', 'value', 'unit', 'detail', 'score'],
+      chartItem: ['label', 'value', 'detail'],
+    },
   }[name]
   const inspect = (value, allowed, path) => {
     if (!value || typeof value !== 'object' || Array.isArray(value) || !allowed)
@@ -1466,5 +1580,33 @@ function findUnknown(name, data) {
     (data.network || []).forEach((person, index) =>
       inspect(person, rules.network, `network[${index}]`),
     )
+  if (name === 'ideas')
+    (data.items || []).forEach((item, index) => {
+      inspect(item, rules.item, `items[${index}]`)
+      ;(item.sources || []).forEach((source, sourceIndex) =>
+        inspect(
+          source,
+          rules.source,
+          `items[${index}].sources[${sourceIndex}]`,
+        ),
+      )
+      ;(item.blocks || []).forEach((block, blockIndex) => {
+        inspect(block, rules.block, `items[${index}].blocks[${blockIndex}]`)
+        ;(block.metrics || []).forEach((metric, metricIndex) =>
+          inspect(
+            metric,
+            rules.metric,
+            `items[${index}].blocks[${blockIndex}].metrics[${metricIndex}]`,
+          ),
+        )
+        ;(block.chartItems || []).forEach((chartItem, chartIndex) =>
+          inspect(
+            chartItem,
+            rules.chartItem,
+            `items[${index}].blocks[${blockIndex}].chartItems[${chartIndex}]`,
+          ),
+        )
+      })
+    })
   return unknown
 }

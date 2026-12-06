@@ -13,6 +13,7 @@ const modules = [
   'vacancies',
   'priorities',
   'linkedin-content',
+  'ideas',
 ]
 
 await mkdir(privateDir, { recursive: true })

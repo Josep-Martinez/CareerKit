@@ -8,6 +8,7 @@ export const NAV = [
   ['linkedin-publications', 'Tus publicaciones', '▤'],
   ['cv', 'CV', '▤'],
   ['vacancies', 'Vacantes', '◎'],
+  ['ideas', 'Ideas', '◇'],
   ['prompts', 'Buzón', '▣'],
 ]
 
@@ -78,7 +79,7 @@ export const STRINGS = {
     title: 'Abre los JSON de private-data',
     body: 'Si este navegador no completa la selección de carpeta, puedes abrir aquí los archivos directamente. CareerKit valida cada módulo por separado y mantiene los datos solo en esta sesión del navegador.',
     files:
-      'Selecciona uno o varios de estos archivos: profile.json, linkedin.json, linkedin-content.json, cv.json, vacancies.json y priorities.json.',
+      'Selecciona uno o varios de estos archivos: profile.json, linkedin.json, linkedin-content.json, cv.json, vacancies.json, priorities.json e ideas.json.',
     chooseDirectory: 'Seleccionar la carpeta private-data',
     directoryHelp:
       'Elige private-data directamente. Los navegadores que usan esta alternativa abren los JSON en modo manual; al guardar, tendrás que sustituir el archivo descargado.',
@@ -1264,6 +1265,7 @@ export const TITLES = {
   'linkedin-publications': 'Tus publicaciones',
   cv: 'CV base',
   vacancies: 'Vacantes',
+  ideas: 'Ideas',
   prompts: 'Buzón',
   priorities: 'Prioridades',
 }

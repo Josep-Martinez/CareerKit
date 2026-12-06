@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://careerkit.invalid/schemas/ideas.schema.json",
+  "title": "CareerKit ideas and analyses",
+  "type": "object",
+  "required": ["schemaVersion", "items"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/idea" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "idea": {
+      "type": "object",
+      "required": ["id", "title", "idea", "status", "blocks"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "idea": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "status": {
+          "enum": ["exploring", "validating", "building", "paused", "rejected"]
+        },
+        "verdict": { "type": "string" },
+        "overallScore": { "type": "number", "minimum": 0, "maximum": 100 },
+        "summary": { "type": "string" },
+        "recommendation": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 100 },
+        "skillRefs": { "type": "array", "items": { "type": "string" } },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "url": { "type": "string" },
+        "checkedAt": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "block": {
+      "type": "object",
+      "required": ["id", "type", "title"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["text", "list", "metrics", "bar-chart", "table"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "items": { "type": "array", "items": { "type": "string" } },
+        "metrics": { "type": "array", "items": { "$ref": "#/$defs/metric" } },
+        "chartItems": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/chartItem" }
+        },
+        "columns": { "type": "array", "items": { "type": "string" } },
+        "rows": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "additionalProperties": true
+    },
+    "metric": {
+      "type": "object",
+      "required": ["label", "value"],
+      "properties": {
+        "label": { "type": "string" },
+        "value": { "type": ["number", "string"] },
+        "unit": { "type": "string" },
+        "detail": { "type": "string" },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": true
+    },
+    "chartItem": {
+      "type": "object",
+      "required": ["label", "value"],
+      "properties": {
+        "label": { "type": "string" },
+        "value": { "type": "number" },
+        "detail": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

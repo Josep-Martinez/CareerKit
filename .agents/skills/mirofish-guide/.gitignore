@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+node_modules/
+tmp/
+output/
+dist/
+build/
+coverage/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.DS_Store
+Thumbs.db
+backend/uploads/
+repo-guide/
+repo-engine/
+deep researches/
+
+# Local-only research scratch and private materials — never publish
+notebooklm_extracts/
+reports/
+extract_notebooklm.py
+notebooklm_login.py
+.claude/

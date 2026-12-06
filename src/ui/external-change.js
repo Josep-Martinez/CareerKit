@@ -1,9 +1,13 @@
-export function shouldAutoReloadExternalContent({
+export function shouldAutoReloadExternalData({
   module,
   hasUnsavedChanges,
   isSaving,
 }) {
-  return module === 'linkedin-content' && !hasUnsavedChanges && !isSaving
+  return (
+    ['linkedin-content', 'ideas'].includes(module) &&
+    !hasUnsavedChanges &&
+    !isSaving
+  )
 }
 
 export function shouldShowExternalContentReloadTask(state) {

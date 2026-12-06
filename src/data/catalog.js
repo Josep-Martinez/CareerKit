@@ -4,6 +4,7 @@ import cv from '../../templates/cv.json'
 import vacancies from '../../templates/vacancies.json'
 import priorities from '../../templates/priorities.json'
 import linkedinContent from '../../templates/linkedin-content.json'
+import ideas from '../../templates/ideas.json'
 
 export const FILES = [
   'profile',
@@ -12,6 +13,7 @@ export const FILES = [
   'vacancies',
   'priorities',
   'linkedin-content',
+  'ideas',
 ]
 
 // The public app creates missing files from these same empty templates, so
@@ -23,4 +25,5 @@ export const EMPTY = {
   vacancies,
   priorities,
   'linkedin-content': linkedinContent,
+  ideas,
 }
