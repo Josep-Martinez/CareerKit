@@ -26,6 +26,33 @@ function safeUrl(value) {
   }
 }
 
+function verdictLevel(verdict = '') {
+  const text = String(verdict).toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  if (/tiene futuro:\s*no\b/.test(text) || /^no\b/.test(text)) return 'red'
+  if (/tiene futuro:\s*si\b/.test(text)) {
+    return /\bsolo si\b|,\s*si\b|\bsiempre que\b|\bcondicional\b/.test(text) ? 'yellow' : 'green'
+  }
+  if (/\bsolo si\b|\bcondicional\b|\bno demostrado\b/.test(text)) return 'yellow'
+  return 'yellow'
+}
+
+const verdictLabels = {
+  green: 'Sí tiene futuro',
+  yellow: 'No invertir todavía',
+  red: 'No merece la pena',
+}
+
+function VerdictLegend() {
+  return (
+    <section className="idea-verdict-legend" aria-label="Significado del semáforo de futuro">
+      <strong>Semáforo de futuro</strong>
+      <span className="verdict-legend-green"><i />Verde · Sí, la evidencia justifica seguir</span>
+      <span className="verdict-legend-yellow"><i />Amarillo · Aún no hay base para decir que sí</span>
+      <span className="verdict-legend-red"><i />Rojo · No: no merece la pena en su forma actual</span>
+    </section>
+  )
+}
+
 function IdeaBlock({ block }) {
   const chartMax = Math.max(1, ...(block.chartItems || []).map((item) => item.value))
   return (
@@ -98,6 +125,7 @@ export function IdeasPage({ value, ideaId, state, warning, savedAt, onReload, on
         action={listAction}
       />
       <Status state={state} warning={warning} onReload={onReload} fileName="ideas" savedAt={savedAt} />
+      <VerdictLegend />
       {selected ? (
         <>
           <section className="panel idea-overview">
@@ -109,7 +137,12 @@ export function IdeasPage({ value, ideaId, state, warning, savedAt, onReload, on
             {selected.summary && <p className="idea-summary">{selected.summary}</p>}
             {(selected.verdict || selected.overallScore !== undefined || selected.confidence !== undefined) && (
               <div className="idea-verdict-row">
-                {selected.verdict && <div><span>¿Tiene futuro?</span><strong>{selected.verdict}</strong></div>}
+                {selected.verdict && (
+                  <div className={`idea-verdict idea-verdict-${verdictLevel(selected.verdict)}`} role="status">
+                    <span><i aria-hidden="true" />{verdictLabels[verdictLevel(selected.verdict)]}</span>
+                    <strong>{selected.verdict}</strong>
+                  </div>
+                )}
                 {selected.overallScore !== undefined && <div><span>Evaluación global</span><strong>{selected.overallScore}<small>/100</small></strong></div>}
                 {selected.confidence !== undefined && <div><span>Confianza</span><strong>{selected.confidence}<small>%</small></strong></div>}
               </div>
@@ -137,6 +170,11 @@ export function IdeasPage({ value, ideaId, state, warning, savedAt, onReload, on
           {items.map((item) => (
             <button className="panel idea-card" key={item.id} onClick={() => onNavigate('ideas', { ideaId: item.id })}>
               <span className={`idea-status idea-status-${item.status}`}>{statusLabels[item.status] || item.status}</span>
+              {item.verdict && (
+                <span className={`idea-card-verdict idea-card-verdict-${verdictLevel(item.verdict)}`}>
+                  <i aria-hidden="true" />{verdictLabels[verdictLevel(item.verdict)]}
+                </span>
+              )}
               <h2>{item.title}</h2>
               <p>{item.summary || item.idea || 'Análisis disponible.'}</p>
               <span className="idea-card-footer">

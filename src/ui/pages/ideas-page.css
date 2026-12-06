@@ -4,6 +4,17 @@
 .idea-card:hover { transform: translateY(-2px); border-color: var(--accent, #8b83f6); }
 .idea-card h2, .idea-report-block h2, .idea-sources h2 { margin: 12px 0 8px; font-size: 1.1rem; }
 .idea-card p { color: var(--muted, #777); line-height: 1.55; }
+.idea-verdict-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 16px; padding: 14px 16px; border: 1px solid var(--border, #e9e8ef); border-radius: 14px; background: var(--surface, #fff); }
+.idea-verdict-legend > strong { margin-right: 4px; }
+.idea-verdict-legend > span, .idea-card-verdict, .idea-verdict > span { display: inline-flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 650; }
+.idea-verdict-legend i, .idea-card-verdict i, .idea-verdict > span i { display: inline-block; flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.verdict-legend-green, .idea-card-verdict-green, .idea-verdict-green { color: #175c31; }
+.verdict-legend-yellow, .idea-card-verdict-yellow, .idea-verdict-yellow { color: #714b00; }
+.verdict-legend-red, .idea-card-verdict-red, .idea-verdict-red { color: #842424; }
+.idea-card-verdict { margin-top: 12px; padding: 6px 9px; border-radius: 999px; }
+.idea-card-verdict-green { background: #e9f7ee; }
+.idea-card-verdict-yellow { background: #fff6db; }
+.idea-card-verdict-red { background: #fdecec; }
 .idea-card-footer, .idea-overview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted, #777); font-size: .85rem; }
 .idea-card-footer { margin-top: 20px; }
 .idea-card-footer b { color: var(--text, #222); }
@@ -20,6 +31,12 @@
 .idea-verdict-row span, .idea-recommendation > span, .idea-metric > span { color: var(--muted, #777); font-size: .78rem; }
 .idea-verdict-row strong { font-size: 1.05rem; }
 .idea-verdict-row small { color: var(--muted, #777); font-size: .75rem; font-weight: 500; }
+.idea-verdict-row > .idea-verdict { flex: 1 1 290px; gap: 7px; border: 1px solid currentColor; }
+.idea-verdict-row > .idea-verdict-green { background: #e9f7ee; }
+.idea-verdict-row > .idea-verdict-yellow { background: #fff6db; }
+.idea-verdict-row > .idea-verdict-red { background: #fdecec; }
+.idea-verdict-row > .idea-verdict > span { color: inherit; font-size: .8rem; }
+.idea-verdict-row > .idea-verdict > strong { line-height: 1.45; }
 .idea-recommendation { padding: 15px 16px; border-left: 3px solid var(--accent, #7569e8); background: var(--surface-subtle, #f7f7fa); border-radius: 0 10px 10px 0; }
 .idea-recommendation p { margin: 6px 0 0; line-height: 1.55; }
 .idea-report-block { min-width: 0; }
