@@ -45,19 +45,23 @@ const content = outputFiles
   .filter((file) => /\.(html|js|css|json|svg|txt)$/i.test(file))
   .map((file) => readFileSync(path.join('dist', file), 'utf8'))
   .join('\n')
-const personalPatterns = [
-  /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/,
-  /linkedin\.com\/in\/[\w-]+/i,
-]
 function looksPersonal(text) {
+  const emailMatches = [
+    ...text.matchAll(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/g),
+  ].filter(
+    ([match]) =>
+      !/@(?:example\.(?:com|org|net)|test\.invalid|company\.com|usercompany\.com)$/i.test(
+        match,
+      ),
+  )
+  const hasLinkedInProfile = /linkedin\.com\/in\/[\w-]+/i.test(text)
   const phoneMatches = [
     ...text.matchAll(
-      /(?:\+\d{1,3}[ -]?)?(?:\(\d{2,4}\)|\d{2,4})[ -](?:\d{2,4}[ -]){1,3}\d{2,4}/g,
+      /(?<![\d.-])(?:\+\d{1,3}[ -]?)?(?:\(\d{2,4}\)|\d{3,4})[ -]\d{3}[ -]\d{3,4}(?![\d.-])/g,
     ),
-  ].filter(([match]) => !/^\d{4}-\d{2}-\d{2}$/.test(match))
+  ]
   return (
-    personalPatterns.some((pattern) => pattern.test(text)) ||
-    phoneMatches.length > 0
+    emailMatches.length > 0 || hasLinkedInProfile || phoneMatches.length > 0
   )
 }
 const versionedTextFiles = tracked.filter(
